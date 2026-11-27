@@ -12,7 +12,7 @@
 ## Authors & Affiliations
 - **ChengKan Du¹**, **Qing Liu²**, **YongChen Yang¹**, **HanHua Li¹**, and **WenHao Weng, PhD¹\***
 - ¹Department of Laboratory Medicine, Shanghai Children's Hospital, Affiliated to Shanghai Jiao Tong University School of Medicine, Shanghai, China
-- ²Department of Hematology, Shanghai Children's Hospital, Affiliated to Shanghai Jiao Tong University School of Medicine, Shanghai, China
+- ²Department of Hematology and Oncology, Shanghai Children's Hospital, Affiliated to Shanghai Jiao Tong University School of Medicine, Shanghai, China
 - **Corresponding Author:** WenHao Weng, PhD (`wengwenhao2010@163.com`)
 
 ---
