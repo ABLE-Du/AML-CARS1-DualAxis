@@ -2,17 +2,18 @@
 
 **Official Code and De-Identified Source Data Repository**
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24578895.svg)](https://doi.org/10.5281/zenodo.24578895)
-- **Zenodo Permanent Archive (Code, Tables S1–S8, Uncropped WB Source Data):** https://doi.org/10.5281/zenodo.24578895 (`10.5281/zenodo.24578895`)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24581424.svg)](https://doi.org/10.5281/zenodo.24581424)
+- **Zenodo Permanent Archive (Code, Tables S1–S8, Uncropped WB Source Data):** https://doi.org/10.5281/zenodo.24581424 (`10.5281/zenodo.24581424`)
 - **GitHub Repository:** https://github.com/ABLE-Du/AML-CARS1-DualAxis
 
 ## Manuscript Title
 **A *CARS1*-Anchored Ferroptosis-Defense and Serine-Apoptosis Dual-Axis Stratifies Venetoclax Resistance, Collateral HDAC/mTOR Vulnerability, and Menin-Inhibitor Escape in *KMT2A*-Rearranged Acute Myeloid Leukemia**
 
 ## Authors & Affiliations
-- **ChengKan Du¹**, **Qing Liu²**, **YongChen Yang¹**, **HanHua Li¹**, and **WenHao Weng, PhD¹\***
-- ¹Department of Laboratory Medicine, Shanghai Children's Hospital, Affiliated to Shanghai Jiao Tong University School of Medicine, Shanghai, China
-- ²Department of Hematology and Oncology, Shanghai Children's Hospital, Affiliated to Shanghai Jiao Tong University School of Medicine, Shanghai, China
+- **ChengKan Du¹**, **Qing Liu³**, **YongChen Yang²**, **HanHua Li²**, and **WenHao Weng, PhD²\***
+- ¹Department of Molecular Genetics, Shanghai Children's Hospital, Affiliated to Shanghai Jiao Tong University School of Medicine, Shanghai, China
+- ²Department of Laboratory Medicine, Shanghai Children's Hospital, Affiliated to Shanghai Jiao Tong University School of Medicine, Shanghai, China
+- ³Department of Hematology and Oncology, Shanghai Children's Hospital, Affiliated to Shanghai Jiao Tong University School of Medicine, Shanghai, China
 - **Corresponding Author:** WenHao Weng, PhD (`wengwenhao2010@163.com`)
 
 ---

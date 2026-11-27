@@ -415,11 +415,13 @@ def build_cover_letter_docx():
 
     add_p(
         "In strict compliance with BMC and Springer Nature editorial transparency standards, all 15 uncropped original chemiluminescence Western blot "
-        "membranes paired with brightfield molecular-weight markers are supplied in **Additional file 2**, and all de-identified statistical tables and "
-        "clinical sensitivity audits are provided in **Additional file 3**. The institutional pediatric AML validation cohort was conducted with approval "
-        "from the Ethics Committee of Shanghai Children's Hospital, Affiliated to Shanghai Jiao Tong University School of Medicine (approval no. 2022R013-E02), "
-        "with written informed consent obtained from patients or their legal guardians. We confirm that this manuscript is original, has not been published previously, "
-        "is not under consideration elsewhere, has been approved by all authors, and has no competing financial or non-financial interests.",
+        "membranes paired with brightfield molecular-weight markers are supplied in **Additional file 2**, all de-identified statistical tables and "
+        "clinical sensitivity audits are provided in **Additional file 3**, and the complete reproducible Python analysis code and de-identified source data "
+        "have been deposited in GitHub (https://github.com/ABLE-Du/AML-CARS1-DualAxis) and Zenodo (https://doi.org/10.5281/zenodo.24581424). "
+        "The institutional pediatric AML validation cohort was conducted with approval from the Ethics Committee of Shanghai Children's Hospital, "
+        "Affiliated to Shanghai Jiao Tong University School of Medicine (approval no. 2022R013-E02), with written informed consent obtained from patients "
+        "or their legal guardians. We confirm that this manuscript is original, has not been published previously, is not under consideration elsewhere, "
+        "has been approved by all authors, and has no competing financial or non-financial interests.",
         space_after=8,
     )
     add_p("Thank you very much for your time and editorial consideration. We look forward to your favorable response.", space_after=10)
@@ -583,106 +585,125 @@ def build_main_figures():
 # 5. BUILD ADDITIONAL FILE 1: SUPPLEMENTARY FIGURES S1-S6 PDF
 # ============================================================================
 def build_additional_file_1_supp_figs():
-    log_step("5. Building Additional_File_1_Supplementary_Figures_S1_to_S6.pdf...")
+    log_step("5. Building Additional_File_1_Supplementary_Figures_S1_to_S6.pdf (clean WP-free figures + full cover & legends)...")
+    supp_dir = MS_SRC_DIR / "supp_figures"
     supp_specs = [
         (
             "Supplementary Figure S1",
-            "Resolution of Simpson's paradox across bulk AML lineage deconvolution (L0 to L3)",
-            FIGURES / "Fig1_WP1_Simpson_Paradox_Deconfounding.png",
-            "Comparison of unadjusted (L0), 6-lineage van Galen deconvolved (L1), proliferation-adjusted (L2), and 19-AARS-adjusted (L3) "
-            "regression coefficients linking CARS1 to ferroptosis, serine-1C, integrated stress response, and ribosomal markers across TARGET-AML "
-            "(N = 1,116), BEAT AML (N = 286), and GSE17855 (N = 218). Core cell-intrinsic targets (PSAT1, MTHFD2, TRIB3, POR, AIFM2) remain "
-            "robustly positive after 6-lineage adjustment, whereas differentiation passengers (GPX4, PSPH, RPL7, RPS6) collapse toward zero.",
+            "Hierarchical lineage deconvolution resolves Simpson's paradox in bulk CARS1 associations",
+            supp_dir / "Supp_Fig_S1.png",
+            "(A) Spearman correlations between CARS1 and six van Galen hematopoietic lineage signatures plus ribosomal (6-gene) and proliferation (9-gene) "
+            "modules across TARGET (N = 1,116; primary BM overlap N = 117), BEAT AML (N = 279), and GSE17855 (N = 218; *q < 0.05, **q < 0.01, ***q < 0.001). "
+            "(B) Standardized regression coefficient shifts (β) from unadjusted (L0, open circles) to 6-lineage-adjusted (L1, solid circles) models in TARGET "
+            "and BEAT AML, separating retained cell-intrinsic partners (TRIB3, MTHFD2, PSAT1, PHGDH, POR, SHMT2, GOT1, AIFM2, SLC7A11) from lineage-confounded "
+            "passengers (GPX4, PSPH, RPL7, RPS6, RPS3, RPLP0). (C) Partial Spearman correlations within matched malignant HSC, Progenitor, GMP, and Monocyte "
+            "states in pediatric AML scRNA-seq (GSE235063, adjusted for age and tissue; *P < 0.05, **P < 0.01).",
         ),
         (
             "Supplementary Figure S2",
-            "21-AARS family specificity and non-canonical CARS1 axis auditing",
-            FIGURES / "Fig3_WP2_Noncanonical_Axes_and_21AARS.png",
-            "Head-to-head bootstrap comparison of all 20 cytoplasmic aminoacyl-tRNA synthetases plus mitochondrial CARS2 across TARGET-AML and BEAT AML. "
-            "CARS1 ranks #1/21 for PSAT1 in TARGET, #2/21 for PSAT1 in BEAT, and #2/21 for POR in both cohorts, retaining independent significance "
-            "(P < 0.001) after controlling for the mean expression of the remaining 19 cytoplasmic AARSs, confirming gene-specific rather than generic translational coupling.",
+            "Non-canonical persulfide/POR/serine-1C coupling, 21-AARS specificity, and ATF4 triangulation",
+            supp_dir / "Supp_Fig_S2.png",
+            "(A) Six-lineage-adjusted regression coefficients (β) linking CARS1 to persulfide/sulfur enzymes (SUOX, SQOR, MPST, TST), lipid-peroxidation "
+            "oxidoreductases (POR, CYB5R1), AIFM2 (FSP1), and serine-1C ratios across TARGET (N = 1,116), BEAT AML (N = 286), and GSE17855 (N = 218; "
+            "*q < 0.05, **q < 0.01, ***q < 0.001). (B) Head-to-head specificity across all 20 cytoplasmic aminoacyl-tRNA synthetases plus mitochondrial CARS2 "
+            "(mean β across PSAT1, POR, and MTHFD2 adjusted for 6 lineages and proliferation), placing CARS1 at the upper-right apex in both TARGET and BEAT AML. "
+            "(C) Causal knockdown triangulation plotting patient 6-lineage-adjusted β against t(9;11) NOMO-1 shATF4 log2FC, colored by ENCODE K562 shCARS1 log2FC.",
         ),
         (
             "Supplementary Figure S3",
-            "BEAT AML 121-drug class enrichment and ex vivo sensitivity atlas",
-            FIGURES / "Fig5_WP4_BEAT_121Drug_Atlas.png",
-            "Comprehensive ex vivo drug-response association landscape across 121 targeted oncology compounds in BEAT AML, highlighting significant "
-            "collateral sensitivity enrichment among pan-HDAC inhibitors (Panobinostat), pan-CDK inhibitors (AT7519), PI3K/mTOR inhibitors (GDC-0941, BEZ235), "
-            "and MEK inhibitors contrasted against pronounced primary resistance to BCL2 inhibition (Venetoclax) in high-CARS1/Dual-Axis leukemic blasts.",
+            "BEAT AML 121-drug ex vivo pharmacogenomic atlas deconfounded for lineage, mutations, and AARS",
+            supp_dir / "Supp_Fig_S3.png",
+            "(A) Unadjusted versus 6-lineage-adjusted sensitivity β across all 121 oncology inhibitors in BEAT AML (+ = greater sensitivity per 1 SD CARS1), "
+            "highlighting collateral sensitivity to CDK7/9 (AT7519, SNS-032), pan-HDAC (Panobinostat), and FLT3/RTK inhibitors contrasted against BCL2 resistance "
+            "(Venetoclax). (B) Progressive deconfounding of FLT3/Type-III RTK inhibitor sensitivity (n = 12 vs. 109 other drugs) across Unadjusted, +6-Lineage, "
+            "+Mutations (FLT3-ITD/NPM1/TP53), and +Other 19 AARS models. (C) Lineage- and mutation-adjusted multimarker sensitivity heatmap (#q < 0.05, *P < 0.05).",
         ),
         (
             "Supplementary Figure S4",
-            "Quantitative Role A (direct target) versus Role B (stratification anchor) decision scorecard",
-            FIGURES / "Fig6_WP5_Target_Scorecard_Summary.png",
-            "Integrated translational scorecard evaluating CARS1 across seven orthogonal evidence dimensions (malignant vs. normal single-cell window, "
-            "pan-essentiality CRISPR toxicity, 21-AARS specificity, cross-cohort replication, subtype enrichment, ex vivo drug stratification, and perturbation causality). "
-            "Results decisively reject direct systemic inhibition (Role A = NO-GO) while validating companion biomarker utility in KMT2A-r AML (Role B = GO).",
+            "Quantitative multi-dimensional target de-risking (Role A) vs. stratification biomarker (Role B) scorecard",
+            supp_dir / "Supp_Fig_S4.png",
+            "Structured five-dimension decision audit comparing CARS1 as a direct systemic knockdown/inhibition target (Role A, left; overall mean = 1.30/5.0, "
+            "NO-GO due to pan-essential CRISPR toxicity and negative malignant-versus-normal scRNA therapeutic window) versus as a companion metabolic sensor "
+            "and vulnerability stratifier (Role B, right; overall mean = 4.10/5.0, GO supported by lineage-independent intrinsic coupling, 21-AARS specificity, "
+            "cross-cohort replication, KMT2A-r subtype enrichment, and actionable collateral drug-sensitivity stratification).",
         ),
         (
             "Supplementary Figure S5",
-            "15/15 raw linear 8-bit TIFF Western blot ROI registration and 8-lane alignment audit",
-            FIGURES / "WP11_WB_ROI_Verification.png",
-            "Quality-control verification of FFT normalized cross-correlation (NCC 0.62–0.99) template registration and 8-lane quantification boundaries "
-            "(red box = target band strip; dashed blue lines = lane separators for Lanes 1–8) across all 15 original 8-bit linear chemiluminescence membranes "
-            "in THP-1, THP-1/DR, and PBMC controls. Full uncropped membranes with brightfield molecular-weight ladders are provided in Additional file 2.",
+            "Raw 8-bit linear TIFF Western blot ROI registration and 8-lane quantification boundaries (15/15 membranes)",
+            supp_dir / "Supp_Fig_S5.png",
+            "Quality-control verification of FFT normalized cross-correlation (NCC = 0.62–0.99) template registration and 8-lane densitometry windows across "
+            "all 15 original 8-bit linear chemiluminescence membranes (1536 × 1024 px) in THP-1, THP-1/DR, and healthy donor PBMC controls for CARS1, ATF4, "
+            "CBS, GPX4, and GAPDH. Solid red rectangles denote the registered target strip ROI; dashed blue lines mark Lanes 1–8 (Control, CARS1-OE, 24h Era+DMSO, "
+            "24h Era+Z-VAD, 24h Era+4-PBA, 48h Era+DMSO, 48h Era+Z-VAD, 48h Era+4-PBA). Full uncropped membranes and brightfield ladders are in Additional file 2.",
         ),
         (
             "Supplementary Figure S6",
-            "Extended KMT2A-r fusion partner profiles, paired diagnosis-to-relapse remodeling, and single-cell audit",
-            FIGURES / "Fig8_WP6_KMT2A_Partners_Relapse_scRNA.png",
-            "Sub-stratification of pediatric TARGET KMT2A-r AML (n = 183) across major translocation partners [t(9;11) MLLT3, t(10;11) MLLT10, "
-            "t(6;11) AFDN, t(11;19) ELL/MLLT1], paired diagnosis-to-relapse trajectory comparisons (102 KMT2A-r vs. 246 non-KMT2A pairs), and single-cell "
-            "within-state validation showing steeper post-relapse downregulation of LPCAT3 and AIFM2 in KMT2A-r AML.",
+            "KMT2A-r fusion-partner GPX4/FSP1 heterogeneity, paired relapse remodeling, and single-cell window",
+            supp_dir / "Supp_Fig_S6.png",
+            "(A) Standardized expression heatmap across pediatric TARGET KMT2A-r translocation partners [t(11;19) ELL/MLLT1 (N = 30), t(6;11) AFDN (N = 19), "
+            "KMT2A-NOS/Other (N = 48), t(10;11) MLLT10 (N = 39), t(9;11) MLLT3 (N = 47)] versus non-KMT2A AML (N = 933), with Kruskal–Wallis q values across partners. "
+            "(B) Paired relapse-minus-diagnosis shifts (mean Δ ± 95% CI) across 102 KMT2A-r and 246 non-KMT2A TARGET patient pairs (*q < 0.05, **q < 0.01, ***q < 0.001; "
+            "shaded rows indicate significantly steeper post-relapse loss of AIFM2 [q = 0.0010] and LPCAT3 [q = 0.032] in KMT2A-r). (C) Pediatric scRNA-seq (GSE235063) "
+            "KMT2A-r versus non-KMT2A within-state differences and intra-patient KMT2A-r malignant-minus-normal contrasts (*P or *q < 0.05, **P < 0.01).",
         ),
     ]
 
     out_pdf = DIR_SUPP / "Additional_File_1_Supplementary_Figures_S1_to_S6.pdf"
     with PdfPages(str(out_pdf)) as pdf:
-        # Cover page
+        # Page 1: Full Cover Page & Table of Contents (LOCKED xlim/ylim [0,1] so plot() NEVER autoscales text off-page!)
         fig = plt.figure(figsize=(11.69, 8.27), dpi=180)
         fig.patch.set_facecolor("white")
-        ax = fig.add_axes([0.07, 0.07, 0.86, 0.86])
+        ax = fig.add_axes([0.06, 0.06, 0.88, 0.88])
+        ax.set_xlim(0.0, 1.0)
+        ax.set_ylim(0.0, 1.0)
         ax.axis("off")
-        ax.text(0.0, 0.94, "ADDITIONAL FILE 1 — SUPPLEMENTARY FIGURES S1–S6", fontsize=11, fontweight="bold", color="#2563EB")
+
+        ax.text(0.0, 0.96, "ADDITIONAL FILE 1 — SUPPLEMENTARY FIGURES S1–S6 AND FIGURE LEGENDS",
+                fontsize=11.0, fontweight="bold", color="#2563EB", va="top")
         title_wrap = textwrap.fill(
             "A CARS1-Anchored Ferroptosis-Defense and Serine-Apoptosis Dual-Axis Stratifies Venetoclax Resistance, "
             "Collateral HDAC/mTOR Vulnerability, and Menin-Inhibitor Escape in KMT2A-Rearranged Acute Myeloid Leukemia",
-            width=82,
+            width=86,
         )
-        ax.text(0.0, 0.88, title_wrap, fontsize=14.5, fontweight="bold", color="#0F2942", va="top", linespacing=1.35)
-        ax.plot([0.0, 1.0], [0.73, 0.73], color="#1B365D", lw=1.6)
-        ax.text(0.0, 0.68, "Contents", fontsize=12, fontweight="bold", color="#0F2942")
-        y = 0.61
-        for idx, (label, short_title, _, _) in enumerate(supp_specs, start=1):
-            ax.text(0.02, y, f"{label} (Page {idx + 1}):", fontsize=10.5, fontweight="bold", color="#1B365D", va="top")
-            ax.text(0.28, y, short_title, fontsize=10.2, color="#1E293B", va="top")
-            y -= 0.082
+        ax.text(0.0, 0.90, title_wrap, fontsize=14.0, fontweight="bold", color="#0F2942", va="top", linespacing=1.32)
         ax.text(
-            0.0,
-            0.06,
-            "Note: All figures were generated deterministically from strictly initial-diagnosis bulk cohorts (N = 2,327), "
-            "paired scRNA-seq (N = 25), CCLE/CRISPR/GDSC cell-line repositories, and audited wet-lab datasets with zero simulated or leaked files.",
-            fontsize=8.8,
-            color="#475569",
-            style="italic",
+            0.0, 0.77,
+            "Authors: ChengKan Du¹, Qing Liu³, YongChen Yang², HanHua Li², and WenHao Weng, PhD²*\n"
+            "¹Department of Molecular Genetics, Shanghai Children's Hospital, Affiliated to Shanghai Jiao Tong University School of Medicine, Shanghai, China\n"
+            "²Department of Laboratory Medicine, Shanghai Children's Hospital, Affiliated to Shanghai Jiao Tong University School of Medicine, Shanghai, China\n"
+            "³Department of Hematology and Oncology, Shanghai Children's Hospital, Affiliated to Shanghai Jiao Tong University School of Medicine, Shanghai, China\n"
+            "*Corresponding Author: WenHao Weng, PhD (Email: wengwenhao2010@163.com)",
+            fontsize=8.8, color="#334155", va="top", linespacing=1.38,
         )
+        ax.plot([0.0, 1.0], [0.59, 0.59], color="#1B365D", lw=1.6)
+        ax.text(0.0, 0.55, "Table of Contents", fontsize=11.8, fontweight="bold", color="#0F2942", va="top")
+        y = 0.49
+        for idx, (label, short_title, _, _) in enumerate(supp_specs, start=1):
+            ax.text(0.015, y, f"• {label} (Page {idx + 1}):", fontsize=9.6, fontweight="bold", color="#1B365D", va="top")
+            ax.text(0.315, y, short_title, fontsize=9.4, color="#1E293B", va="top")
+            y -= 0.066
+        ax.plot([0.0, 1.0], [0.085, 0.085], color="#CBD5E1", lw=1.0)
+        note_af1 = textwrap.fill(
+            "Note: Each supplementary figure is accompanied directly below by its complete panel-by-panel legend. All analyses were restricted to "
+            "initial-diagnosis baseline cohorts (N = 2,327), paired scRNA-seq (N = 25), CCLE/CRISPR/GDSC screens, and audited wet-lab datasets.",
+            width=128,
+        )
+        ax.text(0.0, 0.068, note_af1, fontsize=8.3, color="#475569", style="italic", va="top", linespacing=1.3)
         pdf.savefig(fig)
+        fig.savefig(SCRATCH_DIR / "af1_preview_p1.png", dpi=150)
         plt.close(fig)
 
-        # Each Supplementary Figure page
+        # Pages 2-7: Each Supplementary Figure + Complete Bottom Legend (LOCKED xlim/ylim [0,1]!)
         for idx, (label, short_title, img_path, legend_txt) in enumerate(supp_specs, start=1):
             fig = plt.figure(figsize=(11.69, 8.27), dpi=180)
             fig.patch.set_facecolor("white")
-            # Header bar
-            fig.text(0.04, 0.962, f"Additional file 1  |  {label}", fontsize=9.5, fontweight="bold", color="#2563EB")
-            fig.text(0.96, 0.962, f"Page {idx + 1} of {len(supp_specs) + 1}", fontsize=8.8, color="#64748B", ha="right")
-            fig.text(0.04, 0.935, short_title, fontsize=11.5, fontweight="bold", color="#0F2942")
+            # Crisp top bar (figure image already carries clean bold Supplementary Figure S# title without WP codes!)
+            fig.text(0.04, 0.968, f"Additional file 1  |  {label}", fontsize=9.2, fontweight="bold", color="#2563EB")
+            fig.text(0.96, 0.968, f"Page {idx + 1} of {len(supp_specs) + 1}", fontsize=8.8, color="#64748B", ha="right")
 
-            # Centered image axis keeping exact aspect ratio
             im = Image.open(img_path).convert("RGB")
             iw, ih = im.size
-            box_l, box_b, box_w, box_h = 0.04, 0.21, 0.92, 0.70
-            # Page aspect is 11.69 / 8.27
+            box_l, box_b, box_w, box_h = 0.035, 0.225, 0.93, 0.725
             page_ar = 11.69 / 8.27
             box_ar = (box_w * page_ar) / box_h
             img_ar = iw / ih
@@ -696,13 +717,19 @@ def build_additional_file_1_supp_figs():
             ax_img.imshow(im)
             ax_img.axis("off")
 
-            # Legend panel at bottom
-            ax_leg = fig.add_axes([0.04, 0.025, 0.92, 0.165])
+            # Legend panel at bottom with LOCKED [0,1] coordinates!
+            ax_leg = fig.add_axes([0.04, 0.022, 0.92, 0.190])
+            ax_leg.set_xlim(0.0, 1.0)
+            ax_leg.set_ylim(0.0, 1.0)
             ax_leg.axis("off")
-            ax_leg.plot([0, 1], [0.97, 0.97], color="#CBD5E1", lw=0.9)
-            wrapped_leg = textwrap.fill(f"{label}. {short_title}. {legend_txt}", width=136)
-            ax_leg.text(0.0, 0.88, wrapped_leg, fontsize=8.6, color="#1E293B", va="top", linespacing=1.35)
+            ax_leg.plot([0.0, 1.0], [0.96, 0.96], color="#94A3B8", lw=1.0)
+            full_leg = f"{label}. {short_title}. {legend_txt}"
+            wrapped_leg = textwrap.fill(full_leg, width=142)
+            ax_leg.text(0.0, 0.89, wrapped_leg, fontsize=8.0, color="#1E293B", va="top", linespacing=1.32)
+
             pdf.savefig(fig)
+            if idx in (1, 5, 6):
+                fig.savefig(SCRATCH_DIR / f"af1_preview_p{idx + 1}.png", dpi=150)
             plt.close(fig)
 
     log_step(f"  Saved {out_pdf.name} ({out_pdf.stat().st_size / 1e6:.2f} MB)")
@@ -818,40 +845,51 @@ def build_additional_file_2_uncropped_wb():
     lane_legend = lane_legend_line1 + "  |  " + lane_legend_line2
 
     with PdfPages(str(out_pdf)) as pdf:
-        # Page 1: Cover & Source Data Note
+        # Page 1: Cover & Source Data Note (LOCKED xlim/ylim [0,1] so plot() NEVER autoscales text off-page!)
         fig = plt.figure(figsize=(11.69, 8.27), dpi=180)
         fig.patch.set_facecolor("white")
-        ax = fig.add_axes([0.07, 0.07, 0.86, 0.86])
+        ax = fig.add_axes([0.06, 0.06, 0.88, 0.88])
+        ax.set_xlim(0.0, 1.0)
+        ax.set_ylim(0.0, 1.0)
         ax.axis("off")
-        ax.text(0.0, 0.94, "ADDITIONAL FILE 2 — FULL UNCROPPED ORIGINAL WESTERN BLOT MEMBRANES (SOURCE DATA)",
-                fontsize=10.5, fontweight="bold", color="#DC2626")
+        ax.text(0.0, 0.96, "ADDITIONAL FILE 2 — FULL UNCROPPED ORIGINAL WESTERN BLOT MEMBRANES (SOURCE DATA)",
+                fontsize=10.8, fontweight="bold", color="#DC2626", va="top")
         title_wrap = textwrap.fill(
             "A CARS1-Anchored Ferroptosis-Defense and Serine-Apoptosis Dual-Axis Stratifies Venetoclax Resistance, "
             "Collateral HDAC/mTOR Vulnerability, and Menin-Inhibitor Escape in KMT2A-Rearranged Acute Myeloid Leukemia",
-            width=82,
+            width=86,
         )
-        ax.text(0.0, 0.88, title_wrap, fontsize=14, fontweight="bold", color="#0F2942", va="top", linespacing=1.35)
-        ax.plot([0.0, 1.0], [0.73, 0.73], color="#1B365D", lw=1.6)
+        ax.text(0.0, 0.90, title_wrap, fontsize=13.8, fontweight="bold", color="#0F2942", va="top", linespacing=1.32)
+        ax.text(
+            0.0, 0.77,
+            "Authors: ChengKan Du¹, Qing Liu³, YongChen Yang², HanHua Li², and WenHao Weng, PhD²*\n"
+            "¹Department of Molecular Genetics | ²Department of Laboratory Medicine | ³Department of Hematology and Oncology,\n"
+            "Shanghai Children's Hospital, Affiliated to Shanghai Jiao Tong University School of Medicine, Shanghai, China (*wengwenhao2010@163.com)",
+            fontsize=8.8, color="#334155", va="top", linespacing=1.38,
+        )
+        ax.plot([0.0, 1.0], [0.64, 0.64], color="#1B365D", lw=1.6)
         notes = [
-            "Compliance Statement: In accordance with BMC / Springer Nature editorial integrity policies for Western blots, this file provides "
-            "all 15 full-frame, uncropped original 8-bit chemiluminescence acquisition images (1536 x 1024 px) side-by-side with their paired "
-            "full-frame brightfield visible-light membrane and pre-stained molecular-weight ladder photographs (V_*.tif) for Main Figure 4C–D.",
-            "Page Organization:\n  • Page 2: THP-1 [t(9;11) KMT2A-MLLT3] — CARS1, ATF4, CBS, GPX4, and GAPDH (5 chemiluminescence + 5 marker images)\n"
-            "  • Page 3: THP-1/DR (Daunorubicin-Resistant t(9;11)) — CARS1, ATF4, CBS, GPX4, and GAPDH (5 chemiluminescence + 5 marker images)\n"
-            "  • Page 4: Normal Healthy Donor PBMC Control — CARS1, ATF4, CBS, GPX4, and GAPDH (5 chemiluminescence + 5 marker images)",
-            "Quantification Overlay Key: Red dashed rectangles mark the exact cropped presentation regions (Main Fig. 4C) and linear 8-bit "
-            "densitometry quantification windows registered via FFT normalized cross-correlation (NCC 0.62–0.99; WP11). Raw linear pixel values "
-            "(prior to display contrast stretching) were used exclusively for densitometry in Additional file 3 (Table S6c).",
-            lane_legend,
-            "Quality Control Flag: In PBMC (Page 4), Lane 7 (48h Era+Z-VAD) exhibited underloading (GAPDH linear density = 0.39x Control, <40% threshold). "
-            "This lane is explicitly annotated (L7*) and masked in normalized quantification plots while retaining all raw uncropped pixels and raw densitometry values.",
+            "1. Editorial Compliance Statement: In accordance with BMC / Springer Nature policies for Western blot reporting, this file provides "
+            "all 15 full-frame, uncropped original 8-bit chemiluminescence acquisition images (1536 × 1024 px) side-by-side with their paired "
+            "full-frame brightfield visible-light membrane and pre-stained molecular-weight ladder photographs (V_*.tif) supporting Main Figure 4C–D.",
+            "2. Page Directory:\n"
+            "   • Page 2: THP-1 [t(9;11) KMT2A-MLLT3 Parental] — CARS1, ATF4, CBS, GPX4, and GAPDH (5 chemiluminescence + 5 marker images)\n"
+            "   • Page 3: THP-1/DR [Daunorubicin-Resistant t(9;11)] — CARS1, ATF4, CBS, GPX4, and GAPDH (5 chemiluminescence + 5 marker images)\n"
+            "   • Page 4: Normal Healthy Donor PBMC Control — CARS1, ATF4, CBS, GPX4, and GAPDH (5 chemiluminescence + 5 marker images)",
+            "3. Quantification Overlay Key: Red dashed rectangles mark the exact cropped presentation regions (Main Figure 4C) and linear 8-bit "
+            "densitometry quantification windows registered via FFT normalized cross-correlation (NCC = 0.62–0.99; see Supplementary Figure S5). "
+            "Raw linear pixel intensities prior to display contrast stretching were used exclusively for densitometry in Additional file 3 (Table S6c).",
+            "4. " + lane_legend,
+            "5. Quality Control Flag: In PBMC (Page 4), Lane 7 (48h Era+Z-VAD) exhibited underloading (GAPDH linear density = 0.39× Control, <40% threshold). "
+            "This lane is explicitly annotated (7*) and masked in normalized quantification plots while retaining all raw uncropped pixels and raw densitometry values.",
         ]
-        y = 0.67
+        y = 0.60
         for blk in notes:
-            w = textwrap.fill(blk, width=108) if "\n" not in blk else blk
-            ax.text(0.0, y, w, fontsize=9.8, color="#1E293B", va="top", linespacing=1.42)
-            y -= 0.045 * (w.count("\n") + 1) + 0.045
+            w = textwrap.fill(blk, width=116) if "\n" not in blk else blk
+            ax.text(0.0, y, w, fontsize=8.9, color="#1E293B", va="top", linespacing=1.30)
+            y -= 0.031 * (w.count("\n") + 1) + 0.020
         pdf.savefig(fig)
+        fig.savefig(SCRATCH_DIR / "wb_source_preview_p1.png", dpi=150)
         plt.close(fig)
 
         # Pages 2-4: One full page per cell model (5 proteins x 2 columns: Raw Chemi + Brightfield Marker)
@@ -1011,6 +1049,23 @@ def write_styled_df_to_sheet(ws, df, title_banner=None):
         ws.column_dimensions[get_column_letter(j)].width = min(max(max_len + 3, 10), 42)
 
 
+def _sanitize_wp_tokens(df):
+    """Remove internal WP0-WP11 task prefixes from column headers and string cells for clean publication tables."""
+    df = df.copy()
+    new_cols = []
+    for c in df.columns:
+        c_str = str(c)
+        if c_str == "WP7_signature":
+            c_str = "reference_signature"
+        else:
+            c_str = re.sub(r"\bWP\d+[A-Z]?_?", "", c_str).strip("_")
+        new_cols.append(c_str)
+    df.columns = new_cols
+    for col in df.select_dtypes(include=["object"]).columns:
+        df[col] = df[col].map(lambda x: re.sub(r"\bWP\d+[A-Z]?_?", "", x).strip("_") if isinstance(x, str) else x)
+    return df
+
+
 def _clean_clinical_n29_english(df):
     """Strip any Chinese free-text raw assay columns so international Excel submission is 100% pure English & zero PII."""
     drop_cols = [c for c in ["outcome_raw", "sequencing_panel", "sheet2_mutations_deid", "sheet1_positive_assays_deid"] if c in df.columns]
@@ -1076,6 +1131,7 @@ def build_additional_file_3_supp_tables():
         df = pd.read_csv(path, sep="\t")
         if transform_fn is not None:
             df = transform_fn(df)
+        df = _sanitize_wp_tokens(df)
         ws = wb.create_sheet(title=sheet_name)
         write_styled_df_to_sheet(ws, df, title_banner=f"{tbl_id}: {desc}")
         index_rows.append({
@@ -1218,6 +1274,7 @@ def run_verification_suite():
     quarantine_hits = []
     cn_in_english_hits = []
     placeholder_hits = []
+    wp_code_hits = []
 
     # Scan every text-bearing file in Manuscript new/
     for fp in sorted(SUB_ROOT.rglob("*")):
@@ -1243,6 +1300,12 @@ def run_verification_suite():
                     parts.append(" ".join(str(x) for x in row if x is not None))
             wb_s.close()
             extracted = "\n".join(parts)
+        elif fp.suffix.lower() == ".pdf" and is_english_dir:
+            r_pdf = PdfReader(str(fp))
+            pg_texts = [(pg.extract_text() or "").strip() for pg in r_pdf.pages]
+            if not pg_texts[0] or len(pg_texts[0]) < 150:
+                issues.append(f"Cover page (Page 1) of {rel} has missing/short text ({len(pg_texts[0])} chars)")
+            extracted = "\n".join(pg_texts)
         else:
             continue
 
@@ -1253,25 +1316,28 @@ def run_verification_suite():
                 issues.append(f"PII match detected in {rel} (REDACTED)")
                 break
 
-        # Quarantine check (allow editorial guardrail guide in 04_Editorial_Support_CN to explicitly warn against quarantined filenames)
+        # Quarantine, Pure-English, Placeholder, and WP-code checks on 01_Manuscript & 03_Supplementary_Files
         if is_english_dir:
             for qt in quarantine_tokens:
                 if qt.lower() in extracted.lower():
                     quarantine_hits.append((str(rel), qt))
                     issues.append(f"Quarantine token '{qt}' in {rel}")
-            # Pure-English check for English submission files
             if re.search(r"[\u4e00-\u9fff]", extracted):
                 cn_in_english_hits.append(str(rel))
                 issues.append(f"Unexpected Chinese characters in English file {rel}")
-            # Zero leftover [AUTHOR TO FILL] placeholders check
             if "AUTHOR TO FILL" in extracted:
                 placeholder_hits.append(str(rel))
                 issues.append(f"Unfilled [AUTHOR TO FILL] placeholder in {rel}")
+            wp_m = re.findall(r"\bWP\d+[A-Z]?\b", extracted)
+            if wp_m:
+                wp_code_hits.append((str(rel), sorted(set(wp_m))))
+                issues.append(f"Internal WP task code(s) {sorted(set(wp_m))} found in {rel}")
 
     log_step(f"  [CHECK 7] Zero-PII scan ({len(pii_names)} real identifiers checked in memory): {pii_hits} hits -> {'PASS' if pii_hits == 0 else 'FAIL'}")
     log_step(f"  [CHECK 8] Zero-Quarantine scan on English submission files: {len(quarantine_hits)} hits -> {'PASS' if not quarantine_hits else 'FAIL'}")
     log_step(f"  [CHECK 9] Pure-English check on 01_Manuscript & 03_Supplementary_Files: {len(cn_in_english_hits)} hits -> {'PASS' if not cn_in_english_hits else 'FAIL'}")
     log_step(f"  [CHECK 10] Zero [AUTHOR TO FILL] placeholders in English submission files: {len(placeholder_hits)} hits -> {'PASS' if not placeholder_hits else 'FAIL'}")
+    log_step(f"  [CHECK 11] Zero internal 'WP*' task codes across 01_Manuscript & 03_Supplementary_Files (incl. PDFs/XLSX): {len(wp_code_hits)} hits -> {'PASS' if not wp_code_hits else 'FAIL'}")
 
     # Inventory summary
     log_step("\n=== FINAL SUBMISSION FOLDER INVENTORY (G:\\AML-CARS1\\Manuscript new\\) ===")
@@ -1295,6 +1361,10 @@ if __name__ == "__main__":
     if "--refresh-docs" in sys.argv:
         build_manuscript_docx()
         build_cover_letter_docx()
+        run_verification_suite()
+    elif "--refresh-pdfs" in sys.argv:
+        build_additional_file_1_supp_figs()
+        build_additional_file_2_uncropped_wb()
         run_verification_suite()
     elif "--fast-refresh" in sys.argv:
         build_manuscript_docx()
